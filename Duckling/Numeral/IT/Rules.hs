@@ -142,16 +142,7 @@ hundredsMap = HashMap.fromList
   ]
 
 ruleNumeral5 :: Rule
-ruleNumeral5 = Rule
-  { name = "number 100..1000 "
-  , pattern =
-    [ regex "(due|tre|quattro|cinque|sei|sette|otto|nove)?cento|mil(a|le)"
-    ]
-  , prod = \tokens -> case tokens of
-      (Token RegexMatch (GroupMatch (match:_)):_) ->
-        HashMap.lookup (Text.toLower match) hundredsMap >>= integer
-      _ -> Nothing
-  }
+ruleNumeral5 = singleStringLookupRule hundredsMap "number 100..1000 " integer
 
 ruleNumeral3 :: Rule
 ruleNumeral3 = Rule

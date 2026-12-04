@@ -114,6 +114,18 @@ allExamples = concat
              [ "20"
              , "venti"
              ]
+  , examples (NumeralValue 99)
+             [ "novantanove" ]
+  , examples (NumeralValue 100)
+             [ "cento"
+             , "CENTO"
+             ]
+  , examples (NumeralValue 200)
+             [ "duecento" ]
+  , examples (NumeralValue 900)
+             [ "novecento" ]
+  , examples (NumeralValue 1000)
+             [ "mille" ]
   , examples (NumeralValue 1.1)
              [ "1,1"
              , "1,10"
