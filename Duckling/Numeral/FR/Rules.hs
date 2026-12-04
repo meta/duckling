@@ -242,9 +242,9 @@ ruleNumerals = Rule
 
 ruleIntegerWithThousandsSeparator :: Rule
 ruleIntegerWithThousandsSeparator = Rule
-  { name = "integer with thousands separator ."
+  { name = "integer with thousands separator"
   , pattern =
-    [ regex "(\\d{1,3}(([\\. ])\\d\\d\\d){1,5})"
+    [ regex "(\\d{1,3}(([\\. '’])\\d\\d\\d){1,5})"
     ]
   , prod = \tokens -> case tokens of
       (Token RegexMatch (GroupMatch (match:_:sep:_)):

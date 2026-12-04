@@ -91,6 +91,12 @@ allExamples = concat
   , examples (NumeralValue 118)
              [ "cent dix-huit"
              ]
+  , examples (NumeralValue 16157)
+             [ "16’157"
+             ]
+  , examples (NumeralValue 815300)
+             [ "815'300"
+             ]
   , examples (NumeralValue 4020)
              [ "quatre mille vingt"
              ]
