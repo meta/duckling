@@ -153,6 +153,41 @@ ruleNumeral5 = Rule
       _ -> Nothing
   }
 
+ruleCompoundHundreds :: Rule
+ruleCompoundHundreds = Rule
+  { name = "compound hundreds without spaces"
+  , pattern =
+    [ regex "(novecento|ottocento|settecento|seicento|cinquecento|quattrocento|trecento|duecento|cento)([a-zA-Zàèéìòù]+)"
+    ]
+  , prod = \tokens -> case tokens of
+      (Token RegexMatch (GroupMatch (hundred:suffix:_)):_) -> do
+        hundredValue <- HashMap.lookup (Text.toLower hundred) hundredsMap
+        remainder <- HashMap.lookup (Text.toLower suffix) compoundRemainderMap
+        integer $ hundredValue + remainder
+      _ -> Nothing
+  }
+
+ruleElidedCompoundHundreds :: Rule
+ruleElidedCompoundHundreds = Rule
+  { name = "elided compound hundreds without spaces"
+  , pattern =
+    [ regex "(novecent|ottocent|settecent|seicent|cinquecent|quattrocent|trecent|duecent|cent)(otto|ottanta)"
+    ]
+  , prod = \tokens -> case tokens of
+      (Token RegexMatch (GroupMatch (hundred:suffix:_)):_) -> do
+        hundredValue <- HashMap.lookup (Text.append (Text.toLower hundred) "o") hundredsMap
+        remainder <- HashMap.lookup (Text.toLower suffix) compoundRemainderMap
+        integer $ hundredValue + remainder
+      _ -> Nothing
+  }
+
+compoundRemainderMap :: HashMap Text Integer
+compoundRemainderMap = HashMap.unions
+  [ HashMap.delete "un" $ HashMap.filter (/= 0) zeroNineteenMap
+  , tensMap
+  , twentyoneNinetynineMap
+  ]
+
 ruleNumeral3 :: Rule
 ruleNumeral3 = Rule
   { name = "number (21..29 31..39 41..49 51..59 61..69 71..79 81..89 91..99)"
@@ -322,6 +357,8 @@ rules =
   , ruleNumeral3
   , ruleNumeral4
   , ruleNumeral5
+  , ruleCompoundHundreds
+  , ruleElidedCompoundHundreds
   , ruleNumerals
   , ruleNumeralsPrefixWithNegativeOrMinus
   , ruleNumeralsSuffixesKMG

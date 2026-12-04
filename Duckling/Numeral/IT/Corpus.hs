@@ -114,6 +114,21 @@ allExamples = concat
              [ "20"
              , "venti"
              ]
+  , examples (NumeralValue 108)
+             [ "centotto"
+             ]
+  , examples (NumeralValue 180)
+             [ "centottanta"
+             ]
+  , examples (NumeralValue 308)
+             [ "trecentotto"
+             ]
+  , examples (NumeralValue 380)
+             [ "trecentottanta"
+             ]
+  , examples (NumeralValue 320)
+             [ "trecentoventi"
+             ]
   , examples (NumeralValue 1.1)
              [ "1,1"
              , "1,10"
