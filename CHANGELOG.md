@@ -24,6 +24,9 @@
   * Numeral: Fix parsing for hundreds phrases like `doscientos tres`
   * Numeral: Add support for thousands and millions
 
+* IT (Italian)
+  * Numeral: Fix parsing for spelled out values such as `cento` and `mille`
+
 * RU (Russian)
   * Duration: Diminutives for minutes and hours
   * Duration: quarters of an hour
